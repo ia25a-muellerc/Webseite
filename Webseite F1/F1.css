@@ -1,0 +1,305 @@
+:root {
+    --bg: #0b0b0b;
+    --text: #ffffff;
+    --card: #111;
+    --accent: #e10600;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s, color 0.4s;
+}
+
+
+.hero {
+    height: 100vh;
+    background: radial-gradient(circle at top, #e10600, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    letter-spacing: 4px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #e10600; }
+    to { text-shadow: 0 0 25px #ff3b3b; }
+}
+
+/* BUTTON BASIS */
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.cta {
+    position: relative;
+    padding: 14px 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 35px;
+    transition: 0.3s ease;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* RACING LINE (Swipe Effekt) */
+.cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.6),
+            transparent
+    );
+    transition: 0.4s;
+    z-index: -1;
+}
+
+
+.cta:hover::before {
+    left: 120%;
+}
+
+
+.cta {
+    background: #e10600;
+    color: #fff;
+    border: 2px solid #e10600;
+}
+
+.cta:hover {
+    background: transparent;
+    color: #e10600;
+    box-shadow: 0 0 25px rgba(225,6,0,0.8);
+    transform: translateY(-3px);
+}
+
+
+.cta.secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.cta.secondary:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 25px rgba(255,255,255,0.9);
+    transform: translateY(-3px);
+}
+
+
+.cta:active {
+    transform: scale(0.96);
+}
+
+
+
+.about, .teams {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.team-card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 18px;
+    transform: scale(0.95);
+    transition: 0.4s;
+}
+
+.team-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(225,6,0,0.4);
+}
+
+.team-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.mclaren { border-left: 6px solid #ff8700; }
+.mercedes { border-left: 6px solid #00d2be; }
+.redbull { border-left: 6px solid #1e41ff; }
+.ferrari { border-left: 6px solid #dc0000; }
+.williams { border-left: 6px solid cornflowerblue;}
+.racingbull { border-left: 6px solid mediumblue;}
+.aston { border-left: 6px solid #006f62; }
+.haas { border-left: 6px solid white;}
+.alpine { border-left: 6px solid #0090ff; }
+.audi { border-left: 6px solid #999; }
+.cadillac { border-left: 6px solid #cda434; }
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: black;
+}
+
+
+#startLights .go {
+    position: absolute;
+    bottom: 30%;
+    font-size: 3rem;
+    color: #00ff55;
+    opacity: 0;
+}
+
+#startLights.go-active .go {
+    opacity: 1;
+    animation: goFlash 0.8s infinite alternate;
+}
+
+@keyframes goFlash {
+    from { text-shadow: 0 0 10px #00ff55; }
+    to { text-shadow: 0 0 30px #00ff55; }
+}
+
+/* STARTAMPEL – F1 STYLE (2 Reihen x 4 Spalten) */
+#startLights {
+    position: fixed;
+    inset: 0;
+    background: black;
+
+    display: grid;
+    grid-template-columns: repeat(4, 60px); /* 4 SPALTEN */
+    grid-template-rows: repeat(2, 60px);    /* 2 REIHEN */
+    gap: 20px 25px;
+
+    justify-content: center;
+    align-content: center;
+    z-index: 9999;
+}
+
+.light {
+    width: 36px;
+    height: 36px;
+    background: #330000;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #000;
+    transition: background 0.3s, box-shadow 0.3s;
+    justify-self: center;
+    align-self: center;
+}
+
+.light.on {
+    background: red;
+    box-shadow: 0 0 25px red;
+}
+
+/* GO Text */
+#startLights .go {
+    grid-column: 1 / -1;
+    margin-top: 35px;
+    font-size: 3rem;
+    color: #00ff55;
+    opacity: 0;
+    text-align: center;
+}
+
+#startLights.go-active .go {
+    opacity: 1;
+    animation: goFlash 0.7s infinite alternate;
+}
+
+@keyframes goFlash {
+    from { text-shadow: 0 0 10px #00ff55; }
+    to   { text-shadow: 0 0 30px #00ff55; }
+}
+
+.countdown {
+    text-align: center;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 15px;
+    max-width: 400px;
+    font-size: 1.5rem;
+    color: var(--text);
+    box-shadow: 0 0 20px rgba(225,6,0,0.3);
+}
+
+.countdown #timer {
+    font-size: 2rem;
+    margin: 15px 0;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+
+#startLights .checkered-stripe {
+    position: absolute;
+    left: 0;
+    height: 12px;
+    width: 0;
+    background: repeating-linear-gradient(
+            to right,
+            black 0 12px,
+            white 12px 24px
+    );
+    border-radius: 3px;
+    box-shadow: 0 0 5px #000;
+    animation: checkeredMove 2s forwards;
+}
+
+
+#startLights .checkered-stripe.second {
+    top: 20px;
+}
+
+
+#startLights .checkered-stripe.first {
+    top: 0;
+}
+
+@keyframes checkeredMove {
+    0% { width: 0; opacity: 1; }
+    50% { width: 100%; opacity: 1; }
+    100% { width: 100%; opacity: 0; }
+}

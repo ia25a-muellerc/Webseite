@@ -1,0 +1,225 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', 'Arial', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+}
+
+/* Zwei Timer nebeneinander */
+.timer-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap; /* sorgt dafür, dass es auf Handy untereinander springt */
+}
+
+.timer-row .f1-timer {
+    max-width: 450px;
+    flex: 1;
+}
+
+h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+a {
+    color: #e10600;
+    text-decoration: none;
+}
+
+section {
+    padding: 60px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #e10600;
+    text-shadow: 2px 2px 5px #000;
+}
+
+.f1-timer {
+    margin: 30px auto 50px auto;
+    padding: 25px 30px;
+    max-width: 600px;
+    background: linear-gradient(145deg, #111, #222);
+    border: 3px solid #e10600;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(225, 6, 0, 0.5);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.f1-timer h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #e10600;
+}
+
+#timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.time-card {
+    background: #111;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 2px solid #e10600;
+    min-width: 70px;
+    box-shadow: 0 0 15px rgba(225, 6, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.time-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(225, 6, 0, 0.8);
+}
+
+.time-card span {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+}
+
+.time-card small {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.timer-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gp-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.gp-card {
+    background: #111;
+    color: #fff;
+    border: 2px solid #e10600;
+    padding: 20px;
+    border-radius: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+}
+
+.gp-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #000;
+}
+
+.gp-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #e10600;
+}
+
+.gp-card p {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+.gp-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(225,6,0,0.7);
+}
+
+footer {
+    padding: 50px 20px;
+    background: #111;
+    text-align: center;
+    border-top: 2px solid #e10600;
+}
+
+/* Optional: kleine Animation für GP-Karten */
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(225,6,0,0.4); }
+    50% { box-shadow: 0 0 30px rgba(225,6,0,0.8); }
+}
+
+.gp-card:hover {
+    animation: glow 0.5s ease-in-out;
+}
+
+.f1-hero {
+    max-width: 900px;
+    padding: 50px 40px;
+    margin-bottom: 80px;
+    border-width: 4px;
+}
+
+.f1-hero h3 {
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+}
+
+.time-card.big {
+    min-width: 140px;
+    padding: 30px 25px;
+}
+
+.time-card.big span {
+    font-size: 3.5rem;
+}
+
+.time-card.big small {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.f1-hero #timer {
+    gap: 25px;
+}
+
+.f1-hero #raceInfo {
+    font-size: 1.2rem;
+    margin-top: 25px;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+@keyframes pulseRed {
+    0% { box-shadow: 0 0 20px rgba(225,6,0,0.4); }
+    50% { box-shadow: 0 0 45px rgba(225,6,0,0.9); }
+    100% { box-shadow: 0 0 20px rgba(225,6,0,0.4); }
+}
+
+.f1-hero {
+    animation: pulseRed 2.5s infinite;
+}
+
+.home-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #e10600;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 1000;
+    transition: background 0.3s;
+}
+
+.home-button:hover {
+    background: #b00000;
+}
